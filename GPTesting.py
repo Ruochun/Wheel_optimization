@@ -109,13 +109,37 @@ space = [Real(0., 0.03, name='amp'),
          Real(5., 15., name='slope'),
          Real(22., 132., name='mass')]
 
-n_tests = 3
+sample_points = [
+[0.02822, 4.00000, -0.29248, 0.08577, 0.01830, 30.00000, 0.16196, 0.12487, 5.0, 22.0],
+[0.00208, 1.00000, -0.24094, 0.03667, 0.01059, 26.00000,0.21148, 0.19074, 10.0, 22.0],
+[0.00678, 3.00000, -0.00110, 0.05525, 0.01269, 12.00000, 0.19401, 0.19928, 15.0, 22.0],
+[0.00312, 4.00000, -0.01131, 0.06642, 0.01267, 18.00000, 0.18197, 0.17878, 5.0, 66.0],
+[0.00619, 1.00000, -0.09755, 0.08044, 0.01025, 15.00000, 0.16422, 0.17886, 10.0, 66.0],
+[0.01086, 1.00000, -0.21526, 0.08700, 0.01102, 15.00000, 0.15949, 0.17516, 15.0, 66.0],
+[0.00845, 4.00000, 0.11207, 0.07544, 0.01343, 17.00000, 0.16079, 0.19342, 5.0, 110.0],
+[0.01949, 1.00000, -0.01082, 0.09500, 0.01318, 13.00000, 0.15121, 0.17590, 10.0, 110.0],
+[0.00419, 4.00000, -0.27764, 0.09567, 0.01526, 12.00000, 0.15308, 0.15984, 15.0, 110.0],
+]
 
-for i in range(n_tests):
+names = ["GP_optimize_22kg_5deg.obj",
+         "GP_optimize_22kg_10deg.obj",
+         "GP_optimize_22kg_15deg.obj",
+         "GP_optimize_66kg_5deg.obj",
+         "GP_optimize_66kg_10deg.obj",
+         "GP_optimize_66kg_15deg.obj",
+         "GP_optimize_110kg_5deg.obj",
+         "GP_optimize_110kg_10deg.obj",
+         "GP_optimize_110kg_15deg.obj",
+         ]
+
+for i in range(len(sample_points)):
     # do a sample
-    sample_point = np.array([dim.rvs(random_state=None)[0] for dim in space])
-    print("Sample point is", end=' ')
-    print(sample_point)
+    # sample_point = np.array([dim.rvs(random_state=None)[0] for dim in space])
+    sample_point = np.array(sample_points[i])
+
+    print(names[i] + ":", end=' ')
+    print("Amp = %.5f, wave number = %.5f, cp dev = %.5f, height = %.5f, thickness = %.5f, num grousers = %.5f, rad = %.5f, width = %.5f"
+        % (sample_point[0], sample_point[1], sample_point[2], sample_point[3], sample_point[4], sample_point[5], sample_point[6], sample_point[7]))
 
     GP_eff, _ = GPModel_eff.predict(
         sample_point.reshape(1, -1), return_std=True)

@@ -88,7 +88,7 @@ res_eff = gp_minimize(f_eff,                        # the function to minimize
                       n_calls=0,  # the number of evaluations of f
                       random_state=42,
                       n_initial_points=0,
-                      n_jobs=-1)
+                      )
 res_yf = gp_minimize(f_yf,                        # the function to minimize
                      space,                    # the bounds on each dimension of x
                      x0=x_data,         # initial data points
@@ -96,7 +96,7 @@ res_yf = gp_minimize(f_yf,                        # the function to minimize
                      n_calls=0,  # the number of evaluations of f
                      random_state=42,
                      n_initial_points=0,
-                     n_jobs=-1)
+                     )
 toc = time.perf_counter()
 print("===========================================================")
 print(f"Simulation finished in {toc - tic:0.4f} seconds")
@@ -105,8 +105,8 @@ print("Amp = %.5f, wave number = %.5f, cp dev = %.5f, height = %.5f, thickness =
       % (res_eff.x[0], res_eff.x[1], res_eff.x[2], res_eff.x[3], res_eff.x[4], res_eff.x[5], res_eff.x[6], res_eff.x[7], res_eff.x[8], res_eff.x[9], res_eff.fun))
 print("===========================================================")
 
-GPModel_eff = res_eff.models[-1]
-GPModel_eff.fit(res_eff.x_iters, res_eff.func_vals)
+# GPModel_eff = res_eff.models[-1]
+# GPModel_eff.fit(res_eff.x_iters, res_eff.func_vals)
 
 # n_tests = 3
 # for i in range(n_tests):
