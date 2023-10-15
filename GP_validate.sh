@@ -7,7 +7,7 @@
 #SBATCH --gres=gpu:a100:1
 ##SBATCH --gres=gpu:rtx2080ti:1
 #SBATCH --output=GP_validate.out
-#SBATCH --mem=60000
+#SBATCH --mem=40000
 
 module load nvidia/cuda/12.0.0 gcc
 # conda activate galmesh_grouser

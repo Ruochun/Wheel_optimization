@@ -37,7 +37,7 @@ GPModel_yforce.fit(pkg.x_iters, pkg.func_vals)
 
 
 
-def f(x):
+def f(x, name):
     result = sp.run(["python3", "-B", "gen_wheel.py",
                     "-a", str(x[0]),  # amp
                      "-n", str(int(x[1])),  # wave number
@@ -47,7 +47,7 @@ def f(x):
                      "-d", str(int(x[5])),  # number of grousers
                      "-r", str(x[6]),  # rad
                      "-w", str(x[7]),  # width
-                     "-s", "1", "-f", "./DEME_exe/src/demo/wheel.obj"],
+                     "-s", "1", "-f", "./DEME_exe/src/demo/" + name],
                     stdout=sp.DEVNULL, stderr=sp.DEVNULL)
     if (result.returncode != 0):
         print("Wheel generation failed, redoing it...")
@@ -62,7 +62,7 @@ def f(x):
                      str(x[8]),
                      str(x[2]),
                      "DEMdemo_Wheel_Tests",
-                     "./wheel.obj"],
+                     name],
                     stdout=sp.DEVNULL, stderr=sp.DEVNULL,
                     cwd="/srv/home/rzhang294/Wheel_optimization/DEME_exe/src/demo")
 
@@ -79,7 +79,7 @@ def f(x):
                      str(x[8]),
                      str(x[2]),
                      "DEMdemo_Wheel_Steer",
-                     "./wheel.obj"],
+                     name],
                     stdout=sp.DEVNULL, stderr=sp.DEVNULL,
                     cwd="/srv/home/rzhang294/Wheel_optimization/DEME_exe/src/demo")
 
@@ -110,26 +110,27 @@ space = [Real(0., 0.03, name='amp'),
          Real(22., 132., name='mass')]
 
 sample_points = [
-[0.02822, 4.00000, -0.29248, 0.08577, 0.01830, 30.00000, 0.16196, 0.12487, 5.0, 22.0],
-[0.00208, 1.00000, -0.24094, 0.03667, 0.01059, 26.00000,0.21148, 0.19074, 10.0, 22.0],
-[0.00678, 3.00000, -0.00110, 0.05525, 0.01269, 12.00000, 0.19401, 0.19928, 15.0, 22.0],
-[0.00312, 4.00000, -0.01131, 0.06642, 0.01267, 18.00000, 0.18197, 0.17878, 5.0, 66.0],
-[0.00619, 1.00000, -0.09755, 0.08044, 0.01025, 15.00000, 0.16422, 0.17886, 10.0, 66.0],
-[0.01086, 1.00000, -0.21526, 0.08700, 0.01102, 15.00000, 0.15949, 0.17516, 15.0, 66.0],
-[0.00845, 4.00000, 0.11207, 0.07544, 0.01343, 17.00000, 0.16079, 0.19342, 5.0, 110.0],
-[0.01949, 1.00000, -0.01082, 0.09500, 0.01318, 13.00000, 0.15121, 0.17590, 10.0, 110.0],
-[0.00419, 4.00000, -0.27764, 0.09567, 0.01526, 12.00000, 0.15308, 0.15984, 15.0, 110.0],
+[0.02159, 3.00000, -0.29819, 0.08742, 0.02434, 32.00000, 0.16012, 0.18887, 5.0, 22.0],
+[0.00656, 4.00000, -0.02265, 0.06613, 0.01489, 12.00000, 0.18262, 0.18536, 5.0, 66.0],
+[0.00253, 2.00000, 0.04365, 0.08987, 0.01115, 17.00000, 0.15472, 0.19087, 5.0, 110.0],
+[0.00745, 1.00000,-0.04515, 0.03692, 0.01280, 19.00000, 0.21066, 0.18908, 10.0, 22.0],
+[0.00154, 4.00000, 0.02273, 0.08678, 0.01180, 13.00000, 0.15271, 0.19060, 10.0, 66.0],
+[0.01300, 2.00000, -0.06049, 0.09700, 0.01077, 13.00000, 0.15167,0.19275, 10.0, 110.0],
+[0.00236, 3.00000, -0.01467, 0.07635, 0.01237, 9.00000,0.16479, 0.18994, 15.0, 22.0],
+[0.00526, 2.00000, -0.07226, 0.09918, 0.01492, 9.00000, 0.15025, 0.17339, 15.0, 66.0],
+[0.02012, 2.00000, 0.00390, 0.09218, 0.01307, 10.00000, 0.15480, 0.19288, 15.0, 110.0],
 ]
 
-names = ["GP_optimize_22kg_5deg.obj",
-         "GP_optimize_22kg_10deg.obj",
-         "GP_optimize_22kg_15deg.obj",
-         "GP_optimize_66kg_5deg.obj",
-         "GP_optimize_66kg_10deg.obj",
-         "GP_optimize_66kg_15deg.obj",
-         "GP_optimize_110kg_5deg.obj",
-         "GP_optimize_110kg_10deg.obj",
-         "GP_optimize_110kg_15deg.obj",
+
+names = ["GP_optimize_22kg_5deg_25cm.obj",
+         "GP_optimize_66kg_5deg_25cm.obj",
+         "GP_optimize_110kg_5deg_25cm.obj",
+         "GP_optimize_22kg_10deg_25cm.obj",
+         "GP_optimize_66kg_10deg_25cm.obj",
+         "GP_optimize_110kg_10deg_25cm.obj",
+         "GP_optimize_22kg_15deg_25cm.obj",
+         "GP_optimize_66kg_15deg_25cm.obj",
+         "GP_optimize_110kg_15deg_25cm.obj",
          ]
 
 for i in range(len(sample_points)):
@@ -138,6 +139,7 @@ for i in range(len(sample_points)):
     sample_point = np.array(sample_points[i])
 
     print(names[i] + ":", end=' ')
+    print("Slope = %.5f, Wheel mass = %.5f" % (sample_point[8], sample_point[9]))
     print("Amp = %.5f, wave number = %.5f, cp dev = %.5f, height = %.5f, thickness = %.5f, num grousers = %.5f, rad = %.5f, width = %.5f"
         % (sample_point[0], sample_point[1], sample_point[2], sample_point[3], sample_point[4], sample_point[5], sample_point[6], sample_point[7]))
 
@@ -149,7 +151,7 @@ for i in range(len(sample_points)):
     GP_yf = GP_yf[0]
     print(f"Predicted eff is {GP_eff}; predicted yforce is {GP_yf}", flush=True)
 
-    true_eff, true_yf = f(sample_point)
+    true_eff, true_yf = f(sample_point, names[i])
     print(f"True eff is {true_eff}; true yforce is {true_yf}", flush=True)
 
     print(

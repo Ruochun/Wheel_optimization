@@ -18,12 +18,12 @@ from functools import partial
 import utils
 
 penalty_res = 0.
-occu_max = 0.25
-width_max = 0.2
+occu_max = 0.5
+width_max = 0.4
 min_yforce = 0.13
 
 wheel_masses = [22., 66., 110.]
-slopes = [5., 10., 15.]
+slopes = [10., 15.]
 
 
 def f_eff(x):
