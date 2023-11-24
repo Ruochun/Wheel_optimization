@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
 #SBATCH --partition=sbel
-#SBATCH --qos=priority
 #SBATCH --time=5-00:00:00
 #SBATCH --cpus-per-task=2
 #SBATCH --ntasks-per-node=1

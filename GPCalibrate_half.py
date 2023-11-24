@@ -17,7 +17,7 @@ from functools import partial
 
 import utils
 
-penalty_res = 0.
+penalty_res = -0.2
 occu_max = 0.5
 
 rad_cutoff = 0.3 # 0.35
@@ -48,7 +48,7 @@ GPModel_yforce = pkg.models[-1]
 GPModel_yforce.fit(pkg.x_iters, pkg.func_vals)
 
 # n_initial_points = 2000000
-n_interations = 100
+n_interations = 200
 n_current = 0
 
 space = [Real(0., 0.03, name='amp'),
@@ -184,7 +184,7 @@ for slope in slopes:
                           n_calls=n_interations,  # the number of evaluations of f
                           acq_func="EI",            # the acquisition function
                           random_state=42,
-                          n_initial_points=30,
+                          n_initial_points=50,
                           n_restarts_optimizer=5,
                           n_jobs=1,
                           verbose=True
