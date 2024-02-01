@@ -17,10 +17,10 @@ from functools import partial
 
 import utils
 
-wheels_to_gen = [[0.00, 4.00000, 0.00152,  0.08551, 0.01, 14.00000, 0.35804, 0.4],
+wheels_to_gen = [[0.00566, 3.00000, -0.08587,  0.02375, 0.01404, 25.00000, 0.22490, 0.19813],
                 ]
 
-names = ["GP_optimize_110kg_15deg_50cm_BayesianBased.obj",
+names = ["NASA_competitor.obj",
         ]
 
 def f(x, name):

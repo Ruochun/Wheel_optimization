@@ -5,8 +5,8 @@
 #SBATCH --cpus-per-task=2
 #SBATCH --ntasks-per-node=1
 #SBATCH --gres=gpu:a100:1
-##SBATCH --gres=gpu:rtx2080ti:1
-#SBATCH --output=GP_validate_R0.5_W0.4.out
+##SBATCH --gres=gpu:rtx2080ti:2
+#SBATCH --output=GP_validate_R0.25_W0.2.out
 #SBATCH --mem=60000
 
 module load nvidia/cuda/12.0.0 gcc
