@@ -18,14 +18,14 @@ from functools import partial
 import utils
 
 penalty_res = 2.
-occu_max = 0.25 # 0.5 # 0.15
+occu_max = 0.15 # 0.5 # 0.25
 width_max = 0.2 # 0.4
 min_yforce = 0.13
 
-wheel_masses = [22., 66., 110.]#[25./4.]
+wheel_masses = [25./4.]#[22., 66., 110.]
 slopes = [5., 10., 15.]
-Gs = [1.62, 9.81]
-AngVs = [0.8]
+Gs = [9.81]#[1.62, 9.81]
+AngVs = [0.4, 0.8, 1.6]#[0.8]
 mus = [0.4]
 
 
@@ -56,7 +56,7 @@ GPModel_yforce = pkg.models[-1]
 GPModel_yforce.fit(pkg.x_iters, pkg.func_vals)
 
 
-n_initial_points = 2000000
+n_initial_points = 5000000#2000000
 n_interations = n_initial_points + 0
 n_current = 0
 
@@ -66,8 +66,8 @@ space = [Real(0., 0.03, name='amp'),
          Real(0.005, 0.25, name='height'),
          Real(0.01, 0.025, name='thickness'),
          Integer(4, 32, name='gn'),
-        Real(0.1, 0.25, name='rad'), #  Real(0.1, 0.5, name='rad'),
-        Real(0.1, 0.2, name='width'), #  Real(0.1, 0.5, name='width'),
+        Real(0.1, 0.15, name='rad'), #  Real(0.1, 0.5, name='rad'),
+        Real(0.1, 0.11, name='width'), #  Real(0.1, 0.5, name='width'),
         #  Real(5., 20., name='slope'),
         #  Real(22., 132., name='mass'),
         # Real(0.2, 2.0, name='angv'),
@@ -75,17 +75,20 @@ space = [Real(0., 0.03, name='amp'),
         # Real(0.1, 1.2, name='mu')
         ]
 
+space_v = Real(0.2, 2.0, name='angv')
+
 def getNASAPerformance(mass, slope, angv, G, mu):
     result = sp.run(["./DEMdemo_Meshed_WheelDP_SlopeSlip_Earth",
                      str(0), # sim num
-                     str(0.225), # rad
+                     str(0.114), # rad
                      str(mass),
-                     str(0.025), # height
-                     str(0.2), # width
+                     str(0.0), # height
+                     str(0.05), # width
                      str(slope),
                      str(0.0), # cp deviation
                      "DEMdemo_Wheel_Tests",
-                     "/srv/home/rzhang294/Wheel_optimization/DEME_exe/data/mesh/rover_wheels/Moon_rover_wheel.obj",
+                    #  "/srv/home/rzhang294/Wheel_optimization/DEME_exe/data/mesh/rover_wheels/Moon_rover_wheel.obj",
+                     "/srv/home/rzhang294/Wheel_optimization/DEME_exe/data/mesh/rover_wheels/lab_rover_wheel.obj",
                      str(angv),
                      str(G),
                      str(mu)],
@@ -97,14 +100,15 @@ def getNASAPerformance(mass, slope, angv, G, mu):
 
     result = sp.run(["./DEMdemo_Meshed_Steering_Earth",
                      str(0), # sim num
-                     str(0.225), # rad
+                     str(0.114), # rad
                      str(mass),
-                     str(0.025), # height
-                     str(0.2), # width
+                     str(0.0), # height
+                     str(0.05), # width
                      str(slope),
                      str(0.0), # cp deviation
                      "DEMdemo_Wheel_Steer",
-                     "/srv/home/rzhang294/Wheel_optimization/DEME_exe/data/mesh/rover_wheels/Moon_rover_wheel.obj",
+                    #  "/srv/home/rzhang294/Wheel_optimization/DEME_exe/data/mesh/rover_wheels/Moon_rover_wheel.obj",
+                     "/srv/home/rzhang294/Wheel_optimization/DEME_exe/data/mesh/rover_wheels/lab_rover_wheel.obj",
                      str(angv),
                      str(G),
                      str(mu)],
@@ -192,7 +196,7 @@ tic = time.perf_counter()
 for slope in slopes:
     for wheel_mass in wheel_masses:
         for G in Gs:
-            for angv in AngVs:
+            # for angv in AngVs:
                 for mu in mus:
                     GP_eff_best = 0.
                     GP_slip_best = 10.
@@ -200,11 +204,14 @@ for slope in slopes:
                     GP_yf_best = 0.
                     res = []
 
+                    # angv = space_v.rvs()[0]
+                    angv_orig = 1.57
                     # Get the performance of baseline NASA design
-                    neg_NASA_eff, NASA_slip, NASA_power, NASA_forcey = getNASAPerformance(wheel_mass, slope, angv, G, mu) 
+                    neg_NASA_eff, NASA_slip, NASA_power, NASA_forcey = getNASAPerformance(wheel_mass, slope, angv_orig, G, mu) 
 
                     for i in range(n_initial_points):
                         random_point = [dim.rvs()[0] for dim in space]
+                        angv = space_v.rvs()[0]
                         random_point.append(slope)
                         random_point.append(wheel_mass)
                         random_point.append(angv)
