@@ -9,10 +9,10 @@
 ##SBATCH --gres=gpu:rtx2080ti:2
 ##SBATCH --gres=gpu:rtxa4500:2
 ##SBATCH --output=GP_optimize_R0.5_110kg_W0.4_half_Dataset.out
-#SBATCH --output=GP_optimize_R0.25_W0.2.out
+#SBATCH --output=GP_optimize_R0.5_W0.4_safety0.85_1.out
 ##SBATCH --output=GP_optimize_R0.15_W0.11.out
-#SBATCH --mem=100000
-#SBATCH --nodelist=euler18
+#SBATCH --mem=120000
+##SBATCH --nodelist=euler18
 
 module load nvidia/cuda/12.0.0 gcc
 # conda activate galmesh_grouser

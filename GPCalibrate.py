@@ -18,12 +18,12 @@ from functools import partial
 import utils
 
 penalty_res = 2.
-occu_max = 0.25 # 0.5 # 0.15
-width_max = 0.2 # 0.4
+occu_max = 0.5 # 0.15
+width_max = 0.4
 min_yforce = 0.13
 
 wheel_masses = [22., 66., 110.]#[25./4.]
-slopes = [5., 10., 15.]
+slopes = [10., 15.]
 Gs = [1.62, 9.81]
 AngVs = [0.8]
 mus = [0.4]
@@ -66,8 +66,8 @@ space = [Real(0., 0.03, name='amp'),
          Real(0.005, 0.25, name='height'),
          Real(0.01, 0.025, name='thickness'),
          Integer(4, 32, name='gn'),
-        Real(0.1, 0.25, name='rad'), #  Real(0.1, 0.5, name='rad'),
-        Real(0.1, 0.2, name='width'), #  Real(0.1, 0.5, name='width'),
+        Real(0.1, 0.5, name='rad'), #  Real(0.1, 0.25, name='rad'),
+        Real(0.1, 0.4, name='width'), #  Real(0.1, 0.2, name='width'),
         #  Real(5., 20., name='slope'),
         #  Real(22., 132., name='mass'),
         # Real(0.2, 2.0, name='angv'),
@@ -210,9 +210,9 @@ for slope in slopes:
                         random_point.append(angv)
                         random_point.append(G)
                         random_point.append(mu)
-                        GP_eff, GP_slip, GP_power, GP_yf = f(random_point, neg_NASA_eff, NASA_slip, NASA_power, NASA_forcey)
-                        #if GP_slip < GP_slip_best:
-                        if GP_eff < GP_eff_best: # negative eff needs to be smaller
+                        GP_eff, GP_slip, GP_power, GP_yf = f(random_point, neg_NASA_eff, NASA_slip, 0.85 * NASA_power, NASA_forcey) # nasa power is applied a safety threshold
+                        if GP_slip < GP_slip_best:
+                        #if GP_eff < GP_eff_best: # negative eff needs to be smaller
                             GP_eff_best = GP_eff
                             GP_slip_best = GP_slip
                             GP_power_best = GP_power
