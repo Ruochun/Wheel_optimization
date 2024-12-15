@@ -130,7 +130,7 @@ def getNASAPerformance(mass, slope, angv, G, mu):
     with open("/srv/home/rzhang294/Wheel_optimization/DEME_exe/src/demo/DEMdemo_Wheel_Steer/forcey.txt") as myf:
         forcey_res = float(next(myf))
 
-    # print(f"Success! Efficiency: {eff_res:.5f}")
+    # print(f"In this use case NASA MGRU3 power: {power_res:.5f}, slip: {slip_res:.5f}, force_y: {forcey_res:.5f}")
     return -eff_res, slip_res, power_res, forcey_res
 
 
@@ -199,7 +199,8 @@ for slope in slopes:
                     GP_power_best = 0.
                     GP_yf_best = 0.
                     res = []
-
+                    
+                    print("===========================================================")
                     # Get the performance of baseline NASA design
                     neg_NASA_eff, NASA_slip, NASA_power, NASA_forcey = getNASAPerformance(wheel_mass, slope, angv, G, mu) 
 
@@ -220,8 +221,6 @@ for slope in slopes:
                             res = random_point
 
 
-                    print("===========================================================")
-                
                     print("Simulation finished in number of interations = ", n_interations)
                     print("Slope = %.5f, Wheel mass = %.5f, G = %.5f" % (slope, wheel_mass, G))
                     print("NASA design: GP_eff(x*)=%.7f, GP_slip(x*)=%.7f, GP_power(x*)=%.7f, GP_yf(x*)=%.7f"

@@ -17,10 +17,16 @@ from functools import partial
 
 import utils
 
-wheels_to_gen = [[0.00566, 3.00000, -0.08587,  0.02375, 0.01404, 25.00000, 0.22490, 0.19813],
+wheels_to_gen = [[0.02, 3.00000, 0.,  0.06, 0.012, 20.00000, 0.36, 0.39877],
+                 [0.02, 3.00000, 0.,  0.06, 0.012, 20.00000, 0.2, 0.39877],
+                 [0.02, 3.00000, 0.,  0.01, 0.02, 22.00000, 0.225, 0.39877],
+                 [0.02, 3.00000, 0.,  0.05, 0.02, 22.00000, 0.225, 0.39877]
                 ]
 
-names = ["NASA_competitor.obj",
+names = ["mesh_big_rad.obj",
+         "mesh_small_rad.obj",
+         "mesh_short_grouser.obj",
+         "mesh_tall_grouser.obj"
         ]
 
 def f(x, name):
